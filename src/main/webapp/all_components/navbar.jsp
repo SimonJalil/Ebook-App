@@ -22,8 +22,8 @@
 
 		<!-- Botones de login y registro -->
 		<div class="col-md-3 text-center text-md-end">
-			<a href="login.jsp" class="btn btn-success me-2">Login</a> <a
-				href="register.jsp" class="btn btn-primary">Register</a>
+			<a href="login.jsp" class="btn btn-success me-2"><i class="fas fa-sign-in-alt"></i>  Login</a> <a
+				href="register.jsp" class="btn btn-primary"><i class="fas fa-user-plus"></i>  Register</a>
 		</div>
 	</div>
 </div>
