@@ -1,3 +1,5 @@
+<%@page import="com.DB.DBConnect"%>
+<%@page import="java.sql.Connection"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 <!DOCTYPE html>
@@ -17,6 +19,15 @@
 	<div class="container-fluid back-img">
 		<h2 class="text-center text-white">Ebook Management System</h2>
 	</div>
+	
+	<% 
+		Connection conn = DBConnect.getConn();
+		if (conn != null) {
+	        out.println("<h3 style='color:green'>✅ Conectado a SQL Server</h3>");
+	    } else {
+	        out.println("<h3 style='color:red'>❌ Error de conexión</h3>");
+	    }
+	%>
 
 
 	<!-- Recent books -->
