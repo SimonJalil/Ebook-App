@@ -1,7 +1,10 @@
 package com.DAO;
 
 import java.sql.Connection;
+import java.util.ArrayList;
+import java.util.List;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 
 import com.entity.BookDtls;
 
@@ -12,6 +15,38 @@ public class BookDAOImpl implements BookDAO {
 	public BookDAOImpl(Connection conn) {
 		super();
 		this.conn = conn;
+	}
+
+	@Override
+	public List<BookDtls> getAllBooks() {
+		List<BookDtls> list = new ArrayList<BookDtls>();
+		BookDtls b = null;
+		
+		try {
+			String sql = "SELECT * FROM book_dtls";
+			PreparedStatement ps = conn.prepareStatement(sql);
+			ResultSet rs = ps.executeQuery();
+			
+			while(rs.next()) {
+				b = new BookDtls();
+				b.setBookId(rs.getInt(1));
+				b.setBookName(rs.getString(2));
+				b.setAuthor(rs.getString(3));
+				b.setPrice(rs.getString(4));
+				b.setBookCategory(rs.getString(5));
+				b.setPhotoName(rs.getString(7));
+				b.setEmail(rs.getString(8));
+				
+				list.add(b);
+			}
+			
+			return list;
+		}
+		catch(Exception e) {
+			
+		}
+		
+		return null;
 	}
 
 	@Override
